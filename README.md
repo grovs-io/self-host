@@ -1,9 +1,12 @@
 # Grovs Self-Hosted
 
-Run your own [Grovs](https://grovs.io) instance (deep linking, attribution, and
-analytics) with Docker Compose. One directory brings up the backend, dashboard,
-PostgreSQL, Redis, ClickHouse, background workers, and a reverse proxy with
-automatic TLS, all from published images.
+Run your own [Grovs](https://grovs.io) instance — self-hosted deep linking,
+mobile analytics, push notifications, in-app messaging and journeys — with
+Docker Compose. A self-hosted alternative to Branch.io, Countly, Braze and
+OneSignal that keeps every event in your own PostgreSQL and ClickHouse
+databases (and is **not** a paid-ad MMP). One directory brings up the backend,
+dashboard, PostgreSQL, Redis, ClickHouse, background workers, and a reverse
+proxy with automatic TLS, all from published images.
 
 Images: `ghcr.io/grovs-io/backend` and `ghcr.io/grovs-io/dashboard`, released together
 under one version (`GROVS_VERSION`). Source: [grovs-io/backend](https://github.com/grovs-io/backend),
@@ -67,7 +70,7 @@ the [Docker Compose installer](#deploy).
 Public deployments need your domain and DNS configuration for project links.
 Railway, Render and CapRover also require private S3-compatible object
 storage. Cloud providers bill your account for infrastructure. Browse the
-[online self-hosting docs](https://www.grovs.io/docs/self-hosting/introduction)
+[online self-hosting docs](https://docs.grovs.io/docs/self-hosting)
 or the [deployment guide index](docs/deploy/README.md).
 
 ### Marketplace status
@@ -304,7 +307,7 @@ fill in the **hostnames** and **two domains**. The tables below describe every v
 | Variable | What it does |
 |----------|--------------|
 | `GROVS_SELF_HOSTED` | Master switch: **must be `true`**. Disables Stripe/billing & public sign-ups, removes MAU quotas, turns member invites into copyable links (no SMTP needed), enables ActiveStorage proxy mode. |
-| `GROVS_EE` | Enterprise edition (in-app-purchase / revenue features). Leave `false` unless licensed. |
+| `GROVS_EE` | Enterprise edition (push campaigns, in-app messages, journeys, audiences, event streaming, revenue tracking, OIDC SSO/SCIM, audit log). Leave `false` unless licensed. |
 
 ### PostgreSQL
 | Variable | What it does |
